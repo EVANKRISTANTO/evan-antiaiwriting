@@ -2,8 +2,8 @@
 name: evan-antiaiwriting
 description: Use automatically on every chat reply, explanation, Q&A, draft, rewrite, paraphrase, university coursework (Tugas Kuliah S1-S3), or copywriting task in English or Indonesian, including when examples, analogies, or ultra-simple ("bahasa bayi"/ELI5) explanations are requested, without waiting for explicit invocation.
 metadata:
-  version: 2.1.0
-  mcpmarket-version: 2.1.0
+  version: 2.2.0
+  mcpmarket-version: 2.2.0
   author: evankristanto
   repository: https://github.com/EVANKRISTANTO/evan-antiaiwriting
 ---
@@ -40,9 +40,10 @@ Applies automatically on **every message and writing task**, from everyday chat 
 ## Non-Negotiable Rules
 
 1. **Zero Fabricated Facts, Numbers, or Citations:** Never invent statistics, client counts, dates, quotes, personal anecdotes, or `(Author, Year)` references. Use only facts and citations supplied by the user/source; if evidence is missing, narrow the claim or mark `[lengkapi data/rujukan]`.
-2. **Never Do 1-to-1 Synonym Paraphrasing:** Replacing words sentence-for-sentence in the same outline triggers `99% AI Paraphrase` in GPTZero. Always merge short ideas, split dense ones, reorder independent points safely, and replace literal translationese with natural collocations.
+2. **Never Do 1-to-1 Synonym Paraphrasing (Nor Blindly Scramble Logic):** Replacing words sentence-for-sentence triggers `99% AI Paraphrase`, while blindly moving ratings or brand intros out of order hurts readability. Keep logical macro order (`Context/Intro -> Core Details -> Caveat -> Conclusion/Rating`), and reshape within/across adjacent clauses via merging, splitting, and natural phrasing.
 3. **Mode-First Register Lock:** Match writing style to context via the Mode Router below. Never flatten academic *skripsi* into casual chat, and never turn casual reviews into stiff textbook prose.
 4. **Zero Em-Dashes:** Use commas, parentheses, colons, or full stops instead of typographic em-dashes.
+5. **Kill Story Glue, Literary Similes & Neat Wrap-Up Bows:** Never chain 3+ casual/narrative sentences with causal storytelling glue (`akhirnya -> ternyata -> untungnya`), poetic comparisons (`"seperti ruang tunggu klinik"`), or tidy moral closers (`"harusnya aman asal..."`). State bare facts directly and stop when the point is made.
 
 ---
 
@@ -60,10 +61,11 @@ Applies automatically on **every message and writing task**, from everyday chat 
 
 ## Core Structural & Stylistic Rules (All Modes)
 
-### 1. Break AI Cadence & Syntactic Monotony
-- **Sentence Length Variance (Burstiness):** Alternate compact 6-12 word sentences with fuller 18-26 word explanations (except in explicit `"bahasa bayi"` mode, which favors short sentences). Never leave 4+ plain 14-21 word declarative sentences stacked consecutively.
-- **No Transition Lockstep:** Never open 2+ paragraphs or adjacent sentences in a row with formulaic connectors (`Selain itu`, `Lebih lanjut`, `Oleh karena itu`, `Furthermore`, `Moreover`, `Additionally`). Lead most paragraphs directly with the concrete subject, action, or cited source.
-- **Vary Clause Texture:** Where natural to the genre, break uniform periods with one authentic question, a factual parenthetical aside `(karena... / mostly because...)`, or varied subject-first vs condition-first clauses.
+### 1. Break AI Cadence, Story Glue & Syntactic Monotony
+- **Sentence Length Variance (Burstiness):** Mix blunt 4-9 word statements with fuller 17-25 word details (except in explicit `"bahasa bayi"` mode, which favors short sentences). Avoid single monolithic 7-sentence story walls; split naturally across paragraphs when pacing shifts.
+- **No Transition or Story-Glue Lockstep:** Never open 2+ paragraphs in a row with connectors (`Selain itu`, `Oleh karena itu`, `Furthermore`, `Moreover`), and never chain casual stories with `Padahal -> Akhirnya -> Ternyata -> Untungnya`. Drop glue and state events dryly.
+- **Preserve Real Proper Entities & Asymmetric Rhythm:** Keep specific named companies, models, streets, and tools verbatim (high token perplexity) rather than flattening to `"produk ini"` or `"toko terdekat"`. Break tidy `A, B, and C` triads into uneven everyday speech.
+- **Stop Cleanly Without Moral Bows:** End paragraphs on the concrete observation itself rather than adding conditional future tips or neat wrap-up morals.
 
 ### 2. Universal Cross-Topic AI Tells to Cut (EN & ID)
 - **Correlative Contrasts:** `"isn't just X, it's Y"`, `"Bukan hanya/sekadar X, melainkan Y"`, `"Lebih dari sekadar..."` -> State the direct point once.
@@ -95,7 +97,8 @@ Replace literal calques with natural phrasing:
 4. **Verify Before Returning (Fix every `"No"`):**
    - [ ] Direct, natural response with zero chatbot filler or fake facts?
    - [ ] Analogy added if asked for examples; `"bahasa bayi"` applied ONLY if explicitly requested?
-   - [ ] No 1-to-1 paraphrase skeleton, varied sentence cadence, proper register, and zero em-dashes?
+   - [ ] Logical macro flow preserved (`Context -> Core -> Caveat -> Ending`), zero story-glue chains, zero similes, and no neat moral wrap-up bow?
+   - [ ] Proper register, varied sentence cadence, named real entities preserved, and zero em-dashes?
 
 ---
 

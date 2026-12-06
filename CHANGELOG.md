@@ -2,6 +2,13 @@
 
 All notable updates to **evan-antiaiwriting** are documented here.
 
+## v2.2.0 (2026-12-06)
+
+### Improved (Based on Empirical GPTZero Model 4.2m & 5.0b Findings)
+- **Logical Macro Flow + Micro-Reshaping:** Stopped naive sentence scrambling (which hurt coherence when moving ratings to position 2 or producer info to the end); now preserves `Intro -> Core -> Caveat -> Ending` while breaking 1-to-1 syntax and Oxford triads inside each stage.
+- **Anti-Story-Glue, Anti-Simile & No-Wrap-Up Rules:** Targets GPTZero Multilingual (`Model 4.2m`) false-AI triggers on Indonesian narratives by banning stacked story glue (`Padahal -> Akhirnya -> Ternyata -> Untungnya`), literary LLM similes, single monolithic story blocks, and tidy conditional moral closers.
+- **High-Perplexity Entity Lock:** Explicitly preserves concrete proper entities (`PT. Indofood CBP Sukses Makmur`, local places, exact specs) instead of flattening them into generic labels.
+
 ## v2.1.0 (2026-12-06)
 
 ### Added & Changed
