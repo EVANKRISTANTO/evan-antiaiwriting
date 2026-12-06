@@ -54,6 +54,12 @@ Never try to sound human by adding RLHF assistant casualness markers:
 - **What to use instead:** Bare direct statements matching the surrounding speaker's plain wording (`"quite cheap"`, `"takes three minutes to boil"`) plus natural non-linear point placement (specs or drawbacks placed outside textbook rubric order).
 - **Important mode boundary:** Mild grammatical/L2 quirks (`"this noodle"`, asymmetric joins) apply **only** when matching an informal/L2 human draft. Never add intentional grammar errors to formal **Tugas Kuliah S1-S3 / Skripsi**.
 
+### Rule G: `TTR Guard` & `Burstiness Ratio Lock` During Surgical Edits (Why `89%` Dropped to `71%` Human)
+Controlled testing comparing `Human 89%` (`AI 11%`, `0% AI Paraphrased`) against our `v2.8.0` clean edit (`Human 71%`, `AI 29%`, `0% AI Paraphrased`) revealed why removing a local yellow/orange phrase can still reduce total human confidence if micro-metrics slip:
+1. **Adjacent Lexical Repetition Drops `TTR`:** Replacing `product` / `brands` with `this noodle` and `some other instant noodle brand` repeated `noodle` 4 times, `pack` 3 times, and `some` 3 times in one paragraph, flattening Type-Token Ratio (`TTR`).
+2. **Shrinking Long Clauses Flattens Burstiness:** Compressing a `25`-word sentence down to `21` words (matching S1's `21` words) and `16` down to `13` words (matching S5's `15` words) weakened length contrast.
+- **Enforcement Rule:** Whenever surgically fixing a flagged `22-28` word sentence inside a human-passing passage: (a) never reuse core nouns or quantifiers from neighboring lines (`TTR Guard`), (b) keep the revised sentence in the same `22-28` word length bracket (`Burstiness Lock`), and (c) preserve strong existing green/human lines untouched (`Leave High-Human Lines Untouched`).
+
 ### Rule E: Honest Calibration & Human-First Safeguard (`PADBen` / `Version History`)
 **Honest empirical truth:** Because `GPTZero Model 5.0b` inspects raw neural token probabilities (`subword embeddings`), **any text generated 100% from scratch by an LLM carries high detection risk** regardless of prompt tricks, and `Model 4.2m` lacks Indonesian FPR calibration.
 - **Highest-reliability workflow:** Write rough points in your own words first (do not ask an LLM to invent fake anecdotes from zero) -> let `evan-antiaiwriting` remove only template AI cliches without injecting RLHF casual fillers -> retain drafts in Google Docs *Version History* or Word *Track Changes* as verifiable authorship proof. Never chain AI-on-AI paraphrase loops (`PADBen` drift).

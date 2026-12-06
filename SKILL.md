@@ -2,8 +2,8 @@
 name: evan-antiaiwriting
 description: Use automatically on every chat reply, explanation, Q&A, draft, rewrite, paraphrase, university coursework (Tugas Kuliah S1-S3), or copywriting task in English or Indonesian, including when examples, analogies, or ultra-simple ("bahasa bayi"/ELI5) explanations are requested, without waiting for explicit invocation.
 metadata:
-  version: 2.8.0
-  mcpmarket-version: 2.8.0
+  version: 2.8.1
+  mcpmarket-version: 2.8.1
   author: evankristanto
   repository: https://github.com/EVANKRISTANTO/evan-antiaiwriting
 ---
@@ -66,7 +66,9 @@ Applies automatically on **every message and writing task**, from everyday chat 
 
 ### 1. Break AI Cadence, Story Glue & Syntactic Monotony
 - **Two-Pass Self-Audit (`Pass 1 -> Audit -> Pass 2`):** Draft Pass 1 cleanly, check sentence lengths and structural tells against `references/humanizer-and-lynote-matrix.md`, then rewrite any uniform or textbook sentence in Pass 2 before returning.
-- **Extreme Sentence Length Variance (Burstiness):** Mix blunt `3 to 8` word lines with fuller `22 to 35` word details (except in explicit `"bahasa bayi"` mode, which favors short sentences). Ensure **no 3 consecutive sentences share similar word counts**.
+- **Extreme Sentence Length Variance & Burstiness Lock:** Mix blunt `3 to 8` word lines with fuller `22 to 35` word details (except in explicit `"bahasa bayi"` mode, which favors short sentences). Ensure **no 3 consecutive sentences share similar word counts**, and when replacing a long flagged sentence (`22-28` words) flanked by shorter lines, **keep the replacement in that same long bracket** rather than shrinking it into uniform `13-21` word lengths.
+- **TTR Guard (Zero Adjacent-Word Repetition):** When editing a sentence, never reuse core nouns or quantifiers from immediately adjacent lines (`noodle` 4x, `pack` 3x, `some` 3x), because repeating neighbor words drops lexical diversity (`TTR`) and lowers human confidence even when `AI Paraphrased = 0%`.
+- **Do Not Over-Edit Passing Text:** If an existing human/L2 passage already scores cleanly human (`~80-89%+ Human` with `0% AI Paraphrased`), fix only clear AI cliches while obeying `TTR Guard` + `Burstiness Lock`, or keep strong sentences untouched instead of rewriting everything blindly.
 - **Break Macro-Discourse Slot Skeletons (Not Just Word Swaps):** Never paraphrase an AI rubric point-for-point in identical order (`Setup -> Price -> Comparison -> Drawback -> Demographic -> Spec`). Merge, cut redundant rubric boxes, anchor on one real personal reaction, and reshape paragraph proportions.
 - **No Transition, Prepositional-Lead or Story-Glue Lockstep:** Never open 2+ sentences in a row with `[Intro Phrase], [Main Clause]` (`With a price..., Unlike..., Based on...`), never open 2+ paragraphs in a row with connectors (`Selain itu`, `Oleh karena itu`, `Furthermore`), and never chain casual stories with `Padahal -> Akhirnya -> Ternyata`. Lead most sentences straight with the concrete subject.
 - **Zero-Seam Voice, Zero RLHF Casual Fillers & Real Anchors (`DivEye` + `HMM` Defense):** Keep the exact writer's register consistent across every sentence. Strip RLHF fake-casual openers (`"Honestly,"`, `"To be fair,"`, `"At the end of the day,"`, `"Jujur ya,"`) and use bare plain wording instead; keep real named companies, weights, and prices verbatim. In casual/L2 editing (never in formal **Tugas Kuliah S1-S3**), matching light L2 phrasing preserves existing `Human`-scoring voice better than rewriting sentences into native LLM English.
@@ -102,7 +104,7 @@ Replace literal calques with natural phrasing:
 4. **Verify Before Returning (Fix every `"No"`):**
    - [ ] Direct, natural response with zero chatbot filler or fake facts?
    - [ ] Analogy added if asked for examples; `"bahasa bayi"` applied ONLY if explicitly requested?
-   - [ ] Macro outline reshaped (zero 1-to-1 AI rubric skeleton), zero register seam across sentences, and natural surprisal rhythm kept?
+   - [ ] Macro outline reshaped (zero 1-to-1 AI rubric skeleton), zero register seam across sentences, TTR Guard respected (no adjacent core-noun/quantifier repeats), and burstiness brackets kept?
    - [ ] Proper register, varied sentence cadence, named real entities preserved, zero story glue, zero fake Indonesian props, and zero em-dashes?
 
 ---

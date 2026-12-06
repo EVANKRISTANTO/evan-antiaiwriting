@@ -1,17 +1,18 @@
-# Anti-GPTZero & Anti-Paraphrase Structural Protocol (v2.8.0)
+# Anti-GPTZero & Anti-Paraphrase Structural Protocol (v2.8.1)
 
 Use this reference when drafting or revising articles, reviews, reports, and general prose so detectors (**GPTZero Model 5.0b English** and **Model 4.2m Indonesian/Multilingual**) neither detect template AI patterns nor trigger **`Possible AI Paraphrasing`** (`Paraphraser Shield`).
 
 ---
 
-## 1. Live A/B Forensic Lessons (`Model 5.0b` & `Model 4.2m` Across 6 Tests)
+## 1. Live A/B Forensic Lessons (`Model 5.0b` & `Model 4.2m` Across 7 Tests)
 
-Six controlled GPTZero tests exposed every major cause of failure:
+Seven controlled GPTZero tests exposed both failure traps and `0% AI Paraphrased` recovery rules:
 1. **`100% AI Generated` (RLHF "Manufactured Casualness" Trap):** Writing fresh LLM prose with fake conversational fillers (`"Honestly,"`, `"even though I know..."`, `"for a lazy dinner"`, `"I still eat it way too often"`) scores **`AI 100%`** on `Model 5.0b` even with uneven paragraphs, because RLHF training hardcoded those exact tokens into GPTZero's AI dataset.
 2. **`100% AI Paraphrased` (Full Thesaurus / Fragment Rewrite Trap):** Dropping grammatical subjects into fragments (`"Grabbed a pack..."`, `"Still a solid..."`) and swapping plain verbs for flashy LLM idioms (`"leans deeper"`, `"sells for"`) triggers automated-paraphraser classification.
 3. **`86% AI / Mixed 14%` (Stacked Intro-Clause Trap):** Opening consecutive sentences with `[Prepositional/Participial Intro], [Main Clause]` (`"With a price around..."`, `"Unlike plainer..."`, `"Produced by..."`) matches paraphrase-template chains.
 4. **`54%-59% AI Paraphrased` (`Register Seam` + `RLHF Injection` Trap):** Editing only 2 middle sentences inside a `Human 89%` L2 passage using either stripped copy (`"One pack only costs..."`) OR RLHF casual fillers (`"honestly tastes stronger"`, `"great for a fast meal"`) breaks `HMM` voice continuity and cuts human score from `89%` down to `39%-41%`.
 5. **`100% AI Generated` on `Model 4.2m` Indonesian (Novelistic Prop Trap):** Clean `S-P-O-K` Indonesian narratives with invented brand/street props (`"Toko Listrik Sinar Jaya"`, `"Jalan Kaliurang"`, `"6500K"`) score `100% AI` because Indonesian lacks the European FPR calibration added in `Model 4.2m`.
+6. **`Human 71% / 0% AI Paraphrased` vs `Human 89%` (`TTR` & Burstiness Compression Trap):** Stripping RLHF fillers got **`0% AI Paraphrased` (`human` status)**, yet repeating neighbor words (`noodle` 4x, `pack` 3x, `some` 3x) and shrinking a `25`-word sentence to `21` words (same length as S1) trimmed total human confidence from `89%` to `71%`.
 
 ---
 
@@ -31,7 +32,7 @@ Six controlled GPTZero tests exposed every major cause of failure:
 
 ---
 
-## 3. 5-Step Anti-Paraphrase Rebuild Protocol (v2.7.0)
+## 3. 5-Step Anti-Paraphrase Rebuild Protocol (v2.8.1)
 
 ### Step 1: Break the 1-to-1 Macro-Discourse Skeleton First
 Never translate an AI outline slot-for-slot (`Intro -> Price -> Taste Comparison -> Health Caveat -> Buyer Verdict -> Producer`).
@@ -42,8 +43,10 @@ Decide ONE consistent register before writing:
 - **Editing a user's existing draft / L2 English note:** Keep the writer's natural phrasing, minor organic asymmetries, and 1st-person anchors (`I think`, `I like`) while replacing **only** the stereotypical AI phrases inside that exact same voice. Never inject terse Madison-Avenue sentences into an ESL/casual paragraph.
 - **Drafting fresh:** Maintain one steady human voice from first word to last without switching registers mid-paragraph.
 
-### Step 3: Keep Subject-First Grammar, Plain Verbs & Zero RLHF Fillers
-- Use complete ordinary sentences with explicit subjects (`I bought...`, `this noodle costs...`) rather than fragment chains (`Grabbed...`, `Still solid...`).
+### Step 3: Keep Subject-First Grammar, `TTR Guard`, `Burstiness Lock` & Zero RLHF Fillers
+- Use complete ordinary sentences with explicit subjects (`I bought...`, `one serving costs...`) rather than fragment chains (`Grabbed...`, `Still solid...`).
+- **TTR Guard (Zero Neighbor Word Repeats):** Never repeat core nouns or quantifiers across adjacent lines (`noodle` 4x, `pack` 3x, `some` 3x); choose distinct natural referents (`it`, `one serving`, `rivals`) so lexical diversity stays high.
+- **Burstiness Lock:** Keep replaced long sentences in their original `22-28` word span rather than shrinking them to match neighboring `13-21` word lines.
 - **Ban RLHF "Manufactured Casualness":** Never inject `"Honestly,"`, `"To be fair,"`, `"At the end of the day,"`, `"great for a fast meal"`, `"for a lazy dinner"`, `"Jujur ya,"`, or `"Sebenarnya sih,"`.
 - Use plain literal verbs (`bought`, `costs`, `takes`, `tastes`), never thesaurus humanizer swaps (`sells for`, `leans deeper`, `delivers`, `boasts`).
 - Never open 2+ sentences in a row with `[Intro Phrase], [Main Clause]` (`With a price..., Unlike..., Produced by...`).
@@ -60,8 +63,8 @@ Decide ONE consistent register before writing:
 
 ---
 
-## 4. Pre-Finish Gate (v2.7.0)
-1. **Macro outline broken?** Not following a rigid 1-to-1 AI rubric sequence?
-2. **Zero register seam?** Every sentence matches the exact same persona/voice (no clipped native copy pasted inside a casual/L2 draft)?
-3. **Zero `[Intro], [Main]` chains & zero thesaurus humanizer verbs?**
+## 4. Pre-Finish Gate (v2.8.1)
+1. **Macro outline broken & zero register seam?** Every sentence shares one voice, with strong green/human lines preserved untouched?
+2. **TTR Guard & Burstiness Lock applied?** Zero repeated neighbor nouns/quantifiers (`noodle` 4x / `some` 3x) and long `22-28` word sentence contrast kept?
+3. **Zero RLHF fake-casual fillers, zero `[Intro], [Main]` chains & zero thesaurus humanizer verbs?**
 4. **Zero fake Indonesian novelistic props, zero story-glue chains, zero em-dashes?**

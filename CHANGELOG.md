@@ -2,6 +2,13 @@
 
 All notable updates to **evan-antiaiwriting** are documented here.
 
+## v2.8.1 (2026-12-06)
+
+### Improved (`TTR Guard` & `Burstiness Lock` from `71%` vs `89%` A/B Test)
+- **TTR Guard (`SKILL.md`, `references/research-backed-anti-paraphrase.md`, `references/gptzero-anti-paraphrase.md`):** Prevents accidental lexical repetition across adjacent lines during surgical edits (fixing why repeating `noodle` 4x, `pack` 3x, and `some` 3x lowered `89%` to `71% Human` even at `0% AI Paraphrased`).
+- **Burstiness Ratio Lock:** Keeps edited long sentences in their original `22-28` word bracket so length variance stays high against `7` and `15` word neighbor lines.
+- **Leave High-Human Lines Untouched:** Prevents unnecessary edits to passages already scoring cleanly human (`0% AI Paraphrased`).
+
 ## v2.8.0 (2026-12-06)
 
 ### Improved (Ban RLHF "Manufactured Casualness" & Adversarial Forensic Alignment)
