@@ -6,14 +6,14 @@ Dikembangkan dan disempurnakan oleh **evankristanto** untuk pasangan langsung be
 
 ---
 
-## Fitur Utama (v2.6.0)
+## Fitur Utama (v2.7.0)
 
 1. **Auto-Trigger di Setiap Chat**
    Langsung bekerja otomatis pada setiap obrolan, tanya jawab, penjelasan teknis, draf artikel, hingga revisi naskah tanpa perlu dipanggil ulang secara manual. Jawaban langsung ke inti masalah tanpa pembuka basa-basi chatbot (*"Tentu saja!"*, *"Great question!"*, *"Semoga membantu!"*).
 2. **Mode Tugas Kuliah S1-S3 (`references/academic-humanization.md`)**
    Menjaga ragam ilmiah formal **EYD V** / bahasa Inggris akademik tanpa bahasa gaul, mengunci seluruh sitasi `(Penulis, Tahun)`, `et al.`, dan angka statistik agar tidak berubah, serta melarang pengulangan pembuka paragraf mekanis (*"Selain itu"*, *"Oleh karena itu"*, *"Berdasarkan uraian di atas"*).
-3. **Research-Backed Anti-Paraphrase (`v2.6.0`)**
-   Disusun dari temuan riset **GPTZero Paraphraser Shield (`5.0b` & `4.2m`)**, **`PADBen`**, **`PASTED`**, **Humanizer**, **Lynote**, dan **Antislop**: melarang tumpukan pembuka `[Preposisi/Klausa Pembuka], [Kalimat Inti]` (*"With a price..., Unlike..."*), mencegah *over-polishing* yang memicu *Possible AI Paraphrasing*, serta mendorong alur **Human-First Draft** agar aman secara statistik maupun riwayat versi dokumen.
+3. **Research-Backed Anti-Paraphrase (`v2.7.0`)**
+   Disusun dari temuan riset **GPTZero (`Model 5.0b` & `4.2m`)**, **`DivEye` (`arXiv:2509.18880`)**, **`SICO`**, **`PADBen`**, **`PASTED`**, **Humanizer**, **Lynote**, dan **Antislop**: mencegah **celah gaya antar kalimat (*Zero-Seam Register Lock*)** yang memicu *Possible AI Paraphrasing*, merombak kerangka poin 1-ke-1 agar tidak terikat pola rubrik AI, menjaga dinamika *surprisal* alami, serta melarang *fake novelistic props* pada teks Indonesia `Model 4.2m`.
 4. **Mode Kejelasan Bersyarat (Perumpamaan & "Bahasa Bayi")**
    - **Perumpamaan Harian:** Otomatis memberi analogi kehidupan sehari-hari yang konkret (`1-3` kalimat) ketika Anda bertanya *"contohnya apa?"*, *"kasih perumpamaan"*, atau *"maksudnya gimana?"*.
    - **Mode Bahasa Bayi (Khusus Saat Diminta):** Hanya aktif bila Anda meminta secara eksplisit (*"bahasa bayi"*, *"jelasin kayak ke anak kecil"*, *"versi paling gampang"*, *"ELI5"*). Memakai kalimat pendek di bawah `12` kata dan istilah rumah tangga yang mudah dicerna tanpa kesan menggurui.
@@ -27,7 +27,7 @@ Dikembangkan dan disempurnakan oleh **evankristanto** untuk pasangan langsung be
 Gemini Web mendukung fitur **Custom Skills** melalui unggahan folder. Seluruh file di dalam rilis `.zip` paket ini sudah berisi format `.md` murni sehingga langsung diterima oleh Gemini Browser.
 
 ### Langkah Pemasangan (Upload Folder Setelah Extract)
-1. Buka halaman [Releases](https://github.com/EVANKRISTANTO/evan-antiaiwriting/releases/latest) dan unduh file **`evan-antiaiwriting-v2.6.0.zip`**.
+1. Buka halaman [Releases](https://github.com/EVANKRISTANTO/evan-antiaiwriting/releases/latest) dan unduh file **`evan-antiaiwriting-v2.7.0.zip`**.
 2. **Extract / Unzip** file tersebut di komputer Anda (misalnya memakai klik kanan **Extract All...** di Windows Explorer) hingga terbentuk folder bernama **`evan-antiaiwriting`** yang di dalamnya terdapat `SKILL.md` dan folder `references/`.
 3. Buka [https://gemini.google.com/customize/skills](https://gemini.google.com/customize/skills) di browser.
 4. Klik tombol **Create** -> pilih unggah/impor skill hingga muncul jendela **Upload skill** (*Drag, or select files or a folder*).
@@ -78,7 +78,7 @@ evan-antiaiwriting/
     ├── academic-humanization.md           # Panduan Tugas Kuliah S1-S3, Skripsi & Makalah (ID & EN)
     ├── gptzero-anti-paraphrase.md         # Protokol 5 langkah bypass GPTZero AI & Paraphrase
     ├── humanizer-and-lynote-matrix.md     # Gabungan Humanizer + Lynote + Antislop + Local ID Voice
-    ├── research-backed-anti-paraphrase.md # Arsitektur riset GPTZero 5.0b/4.2m, PADBen & PASTED
+    ├── research-backed-anti-paraphrase.md # Riset GPTZero 5.0b/4.2m, DivEye, SICO, PADBen & PASTED
     ├── web-and-ui-copy.md                 # Panduan copywriting website, SaaS & microcopy UI
     ├── sticky-sentences-expanded.md       # Teknik ritme & penguatan kalimat utama
     ├── justin-mikolay-style.md            # Referensi esai ringkas (Discovery by Deletion)

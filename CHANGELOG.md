@@ -2,6 +2,14 @@
 
 All notable updates to **evan-antiaiwriting** are documented here.
 
+## v2.7.0 (2026-12-06)
+
+### Improved (Deep-Research Forensic Calibration: `DivEye`, `SICO`, `GPTZero 5.0b` & `4.2m`)
+- **Zero-Seam Register Lock (`references/research-backed-anti-paraphrase.md` & `SKILL.md`):** Fixes the exact `59% AI Paraphrased` (`0% AI Generated`) failure mode where rewriting only 2 middle AI sentences into stripped native bullets inside a casual/L2 passage created an `HMM` / `PASTED` voice discontinuity. Enforces one unified human persona and epistemic voice across all sentences.
+- **Macro-Discourse Skeleton Breaking (`arXiv` Discourse & `SICO`):** Requires reshaping 1-to-1 proposition slots (`Setup -> Price -> Comparison -> Caveat -> Demographic -> Spec`) instead of translating AI rubric outlines line-by-line.
+- **Dynamic Surprisal Rhythm (`DivEye`, `arXiv:2509.18880`):** Preserves authentic epistemic anchors (`I think`, `honestly`, `at least`) and uneven phrasing so token-level surprisal fluctuates naturally rather than flattening under compressed paraphrases.
+- **Indonesian Anti-Novelistic Prop Guard (`Model 4.2m` Nov 2026 Scope):** Bans invented Indonesian scene props (`Toko X`, `Jalan Y`, `6500K`) inside tidy `S-P-O-K` stories and clears stale contradictory v2.4.0 examples out of `references/gptzero-anti-paraphrase.md`.
+
 ## v2.6.0 (2026-12-06)
 
 ### Added (Research-Backed Anti-Paraphrase Architecture)

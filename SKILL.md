@@ -2,8 +2,8 @@
 name: evan-antiaiwriting
 description: Use automatically on every chat reply, explanation, Q&A, draft, rewrite, paraphrase, university coursework (Tugas Kuliah S1-S3), or copywriting task in English or Indonesian, including when examples, analogies, or ultra-simple ("bahasa bayi"/ELI5) explanations are requested, without waiting for explicit invocation.
 metadata:
-  version: 2.6.0
-  mcpmarket-version: 2.6.0
+  version: 2.7.0
+  mcpmarket-version: 2.7.0
   author: evankristanto
   repository: https://github.com/EVANKRISTANTO/evan-antiaiwriting
 ---
@@ -43,7 +43,8 @@ Applies automatically on **every message and writing task**, from everyday chat 
 2. **Never Use "AI Paraphraser Compression" (Avoid `100% AI Paraphrased`):** Both 1-to-1 synonym swaps AND overly clever paraphraser rewrites (dropping grammatical subjects like `"Grabbed a pack..."`, `"Still a solid..."`, or thesaurus verbs like `"leans deeper"`, `"sells for"`) trigger GPTZero's Paraphrase detector. Keep normal full sentences with `"I"` / explicit subjects, use plain literal verbs (`costs`, `tastes`, `bought`), and only fix templated spots surgically.
 3. **Mode-First Register Lock:** Match writing style to context via the Mode Router below. Never flatten academic *skripsi* into casual chat, and never turn casual reviews into stiff textbook prose.
 4. **Zero Em-Dashes:** Use commas, parentheses, colons, or full stops instead of typographic em-dashes.
-5. **Kill Story Glue, Literary Similes & Neat Wrap-Up Bows:** Never chain 3+ casual/narrative sentences with causal storytelling glue (`akhirnya -> ternyata -> untungnya`), poetic comparisons (`"seperti ruang tunggu klinik"`), or tidy moral closers (`"harusnya aman asal..."`). State bare facts directly and stop when the point is made.
+5. **Kill Story Glue, Literary Similes, Fake Novelistic Props & Neat Wrap-Up Bows:** Never chain 3+ casual/narrative sentences with causal storytelling glue (`akhirnya -> ternyata -> untungnya`), poetic comparisons (`"seperti ruang tunggu klinik"`), invented street/shop/watt props (`"Toko Listrik Sinar Jaya"`, `"Jalan Kaliurang"`, `"6500K"`), or tidy moral closers (`"harusnya aman asal..."`). State real facts directly and stop when the point is made.
+6. **Zero-Seam Register Lock & Honest Calibration:** Every sentence in a passage must match ONE consistent human persona (never patch clipped native copywriting inside an ESL or casual user draft, which triggers `GPTZero Paraphraser Shield`). Never promise `100% Human` detection guarantees, since neural detectors (`5.0b` & Indonesian `4.2m`) are probabilistic.
 
 ---
 
@@ -53,7 +54,7 @@ Applies automatically on **every message and writing task**, from everyday chat 
 |---|---|---|
 | **Everyday Chat, Q&A, Analogies, ELI5** | *(Inline rules above)* | Direct-answer first, natural phrasing, zero chatbot fluff |
 | **Deep Anti-AI Fusion (Humanizer + Lynote + Antislop)** | `references/humanizer-and-lynote-matrix.md` | Two-pass feedback loop, 3-8 vs 22-35 word burstiness, de-stage openers, ID register fix |
-| **Research-Backed Anti-Paraphrase Architecture** | `references/research-backed-anti-paraphrase.md` | Ban stacked `[Intro], [Main]` chains, avoid hyper-polishing, human-first workflow |
+| **Research-Backed Anti-Paraphrase Architecture** | `references/research-backed-anti-paraphrase.md` | `DivEye` surprisal rhythm, `Zero-Seam Register Lock`, break AI slot skeletons, ID `4.2m` prop guard |
 | **Tugas Kuliah / Skripsi / Makalah / Esai (S1-S3)** | `references/academic-humanization.md` | Keep formal EYD V / scholarly EN, preserve citations & caution, skip slang |
 | **Bypass GPTZero on AI Drafts & Paraphrases** | `references/gptzero-anti-paraphrase.md` | Break 1-to-1 order, mix 5-28 word cadence, kill paired symmetry & translationese |
 | **Website, Landing Page, SaaS & App Microcopy** | `references/web-and-ui-copy.md` | Max 2-3 lines/card, concrete actions, zero SaaS hype |
@@ -66,9 +67,10 @@ Applies automatically on **every message and writing task**, from everyday chat 
 ### 1. Break AI Cadence, Story Glue & Syntactic Monotony
 - **Two-Pass Self-Audit (`Pass 1 -> Audit -> Pass 2`):** Draft Pass 1 cleanly, check sentence lengths and structural tells against `references/humanizer-and-lynote-matrix.md`, then rewrite any uniform or textbook sentence in Pass 2 before returning.
 - **Extreme Sentence Length Variance (Burstiness):** Mix blunt `3 to 8` word lines with fuller `22 to 35` word details (except in explicit `"bahasa bayi"` mode, which favors short sentences). Ensure **no 3 consecutive sentences share similar word counts**.
-- **No Transition, Prepositional-Lead or Story-Glue Lockstep:** Never open 2+ sentences in a row with `[Intro Phrase], [Main Clause]` (`With a price..., Unlike..., Based on...`), never open 2+ paragraphs in a row with connectors (`Selain itu`, `Oleh karena itu`, `Furthermore`), and never chain casual stories with `Padahal -> Akhirnya -> Ternyata`. Lead most sentences straight with the concrete subject (`It costs...`, `Indomie boils...`).
-- **Voice Sample Override & Preserve Raw Quirk (Anti-Over-Polishing):** If the user provides their own writing sample or rough draft, keep harmless casual phrasing and natural voice instead of hyper-polishing every clause into spotless paraphraser prose (which triggers GPTZero Paraphraser Shield). Always keep named brands, PTs, streets, and specs verbatim.
-- **Stop Cleanly Without Moral Bows:** End on the last concrete point rather than adding conditional advice, reflexive `walau/though` balances, or neat closing wrap-ups.
+- **Break Macro-Discourse Slot Skeletons (Not Just Word Swaps):** Never paraphrase an AI rubric point-for-point in identical order (`Setup -> Price -> Comparison -> Drawback -> Demographic -> Spec`). Merge, cut redundant rubric boxes, anchor on one real personal reaction, and reshape paragraph proportions.
+- **No Transition, Prepositional-Lead or Story-Glue Lockstep:** Never open 2+ sentences in a row with `[Intro Phrase], [Main Clause]` (`With a price..., Unlike..., Based on...`), never open 2+ paragraphs in a row with connectors (`Selain itu`, `Oleh karena itu`, `Furthermore`), and never chain casual stories with `Padahal -> Akhirnya -> Ternyata`. Lead most sentences straight with the concrete subject.
+- **Zero-Seam Voice & Surprisal Dynamics (`DivEye` + `HMM` Defense):** Keep natural epistemic stance markers (`I think`, `honestly`, `at least`) and uneven conversational phrasing consistent with the writer's voice instead of compressing middle sentences into stripped copy specs. Always keep real named companies, weights, and prices verbatim.
+- **Stop Cleanly Without Moral Bows or Fake Indonesian Props:** End on the last concrete point without adding conditional advice, reflexive `walau/though` concessions, or invented Indonesian novelistic props (`Toko X`, `Jalan Y`, `6500K`).
 
 ### 2. Universal Cross-Topic AI Tells to Cut (EN & ID)
 - **Correlative Contrasts:** `"isn't just X, it's Y"`, `"Bukan hanya/sekadar X, melainkan Y"`, `"Lebih dari sekadar..."` -> State the direct point once.
@@ -100,8 +102,8 @@ Replace literal calques with natural phrasing:
 4. **Verify Before Returning (Fix every `"No"`):**
    - [ ] Direct, natural response with zero chatbot filler or fake facts?
    - [ ] Analogy added if asked for examples; `"bahasa bayi"` applied ONLY if explicitly requested?
-   - [ ] Logical macro flow preserved (`Context -> Core -> Caveat -> Ending`), zero story-glue chains, zero similes, and no neat moral wrap-up bow?
-   - [ ] Proper register, varied sentence cadence, named real entities preserved, and zero em-dashes?
+   - [ ] Macro outline reshaped (zero 1-to-1 AI rubric skeleton), zero register seam across sentences, and natural surprisal rhythm kept?
+   - [ ] Proper register, varied sentence cadence, named real entities preserved, zero story glue, zero fake Indonesian props, and zero em-dashes?
 
 ---
 
