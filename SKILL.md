@@ -2,8 +2,8 @@
 name: evan-antiaiwriting
 description: Use automatically on every chat reply, explanation, Q&A, draft, rewrite, paraphrase, university coursework (Tugas Kuliah S1-S3), or copywriting task in English or Indonesian, including when examples, analogies, or ultra-simple ("bahasa bayi"/ELI5) explanations are requested, without waiting for explicit invocation.
 metadata:
-  version: 2.3.0
-  mcpmarket-version: 2.3.0
+  version: 2.4.0
+  mcpmarket-version: 2.4.0
   author: evankristanto
   repository: https://github.com/EVANKRISTANTO/evan-antiaiwriting
 ---
@@ -72,7 +72,7 @@ Applies automatically on **every message and writing task**, from everyday chat 
 ### 2. Universal Cross-Topic AI Tells to Cut (EN & ID)
 - **Correlative Contrasts:** `"isn't just X, it's Y"`, `"Bukan hanya/sekadar X, melainkan Y"`, `"Lebih dari sekadar..."` -> State the direct point once.
 - **Symmetric Modifier Pairs & Triads:** `"convenient and affordable"`, `"prepare and serve"`, `"fast and reliable"`, `"komprehensif dan mendalam"`, `"efektif dan efisien"`, `"A, B, and C"` padding -> Pick the ONE strongest, accurate modifier.
-- **Generic Framing & Comparison Templates:** `"I recently bought/tried..."`, `"Baru-baru ini saya membeli..."`, `"this product/app/tool is super..."`, `"produk ini sangat..."`, `"Compared to the other brands/apps, it offers..."`, `"ideal for students or busy workers who want..."` -> Ground in plain wording and actual use.
+- **Generic Framing & Comparison Templates:** `"I recently bought/tried..."`, `"Baru-baru ini saya membeli..."`, `"remains one of my favorite..."`, `"this product/app/tool is super [A] and [B] because..."`, `"produk ini sangat..."`, `"Compared to the other brands/apps, it offers a much..."`, `"prepare and serve"`, `"ideal for students or busy workers who want..."` -> Cut `"this product/app"` wrappers and `"Compared to..."` openers; state concrete price, specs, and named proper entities directly. Use natural conversational stance starters (`So,`, `After all,`, `Still,`) and asymmetric qualifiers (`X and Y as well as Z` or `X, plus Y`) over tidy Oxford triads.
 - **Rating Slogans & Chatbot Tail:** `"Four stars!"`, `"Four out of five stars, love it!"`, `"Empat bintang!"`, `"Worth every penny!"`, `", ensuring peace of mind"`, `"In conclusion"`, `"Berdasarkan uraian di atas, dapat disimpulkan..."`, `"Semoga membantu!"`.
 - **Corporate & Academic Fluff:** *unlock, elevate, empower, streamline, delve, robust, holistic, multifaceted, nuanced, interplay, pivotal, optimalisasi pemanfaatan, memainkan peran krusial, solusi terpadu*.
 

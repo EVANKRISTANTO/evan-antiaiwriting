@@ -2,6 +2,12 @@
 
 All notable updates to **evan-antiaiwriting** are documented here.
 
+## v2.4.0 (2026-12-06)
+
+### Improved (Calibrated from Live GPTZero `89% Human` Indomie Benchmark)
+- **Eliminates Exact Remaining `11% AI` GPTZero Triggers (`references/gptzero-anti-paraphrase.md` & `SKILL.md`):** Adds targeted cross-topic bans on `"I think this product is super [A] and [B] because..."`, `"Compared to the other brands, it offers a much..."`, `"I recently bought... remains one of my favorite..."`, `"prepare and serve"`, and `"Four out of five stars, love it!"`.
+- **Preserves Proven Human-Impact Signals:** Explicitly favors conversational discourse pivots (`So,`, `After all,`), asymmetric qualifier joins (`X and Y as well as Z` over textbook Oxford triads), and exact real entity strings (`PT. Indofood CBP Sukses Makmur`, package weights, local store types).
+
 ## v2.3.0 (2026-12-06)
 
 ### Added & Upgraded (4-Skill Fusion)
