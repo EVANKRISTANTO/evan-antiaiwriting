@@ -4,6 +4,14 @@ Use this reference when rewriting **AI-generated drafts (ChatGPT, Gemini, Claude
 
 ---
 
+## Why Clean Prose Can Score `100% AI Paraphrased` vs `89% Human`
+
+Real A/B testing on **GPTZero (`Model 5.0b`)** exposed a critical trap that causes **`100% chance AI Paraphrased`**:
+1. **Over-Compressed "Humanizer Tool" Style Triggers Paraphrase Detection:** Dropping grammatical subjects into cryptic fragments (`"Grabbed a pack..."`, `"Still a solid four out of five."`) and replacing ordinary verbs with flashy synonyms (`"leans deeper"`, `"sells for"`, `"down the road"`) is the exact statistical signature of automated paraphrasing tools.
+2. **What Passed at `89% Human` (`0% AI Paraphrased`):** Full, normal grammatical sentences keeping natural first-person `"I"` subjects, plain high-frequency verbs (`bought`, `costs`, `takes`, `tastes`), conversational starters (`So,`, `After all,`), asymmetric modifiers (`quick and tasty as well as budget-friendly`), and real named entities (`PT. Indofood CBP Sukses Makmur`) kept verbatim in their natural flow.
+
+---
+
 ## Forensic Findings: What Scored `89% Human` vs What Stayed Flagged (`11% AI`)
 
 Real side-by-side GPTZero testing (`Model 5.0b`) proved which exact sentence shapes get marked **High Human Impact** vs **High AI Impact**:
@@ -24,11 +32,11 @@ Real side-by-side GPTZero testing (`Model 5.0b`) proved which exact sentence sha
 
 ## 5-Step Structural Rewrite Recipe (v2.4.0)
 
-### Step 1: Keep Logical Macro Order, Break 1-to-1 Micro-Mapping
-Preserve **logical macro flow** so readability never breaks:
-`Context & Subject Intro -> Core Experience & Value -> Caveats/Limitations -> Grounded Wrap-Up`
-- Within each stage, **merge** or **split** sentences instead of mirroring 1 sentence -> 1 sentence.
-- **Keep exact proper entities intact** (`PT. Indofood CBP Sukses Makmur`, `Indomaret`, specific versions/locations): never flatten them to `"this product"` or `"perusahaan tersebut"`.
+### Step 1: Keep Natural Subject Grammar & Plain Literal Verbs (Anti-Paraphrase Lock)
+Preserve logical macro flow (`Context -> Core Value -> Caveat -> Wrap-Up`) AND natural grammar:
+- **Do NOT drop subjects into fragments** across multiple lines (`"Grabbed..."`, `"Built well..."`, `"Still a..."`). Keep ordinary grammatical sentences (`"I bought..."`, `"It costs..."`).
+- **Use plain literal verbs (`costs`, `boils`, `tastes`), NOT paraphraser thesaurus verbs (`sells for`, `leans deeper`, `delivers`, `boasts`)**.
+- **Surgical Edit Rule:** If a paragraph already has natural lines, proper entities (`PT. Indofood CBP Sukses Makmur`), and spoken pivots (`So,`, `After all,`), keep those intact and fix ONLY the templated phrases.
 
 ### Step 2: Strip the 4 Proven AI Templates & Story Glue
 - Replace `"I recently bought X... remains one of my favorite Y"` -> state concrete pickup/usage directly (`Grabbed a pack of Indomie Mi Goreng at the corner minimarket down the block; still ends up in my pantry most weeks.`).

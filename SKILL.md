@@ -2,8 +2,8 @@
 name: evan-antiaiwriting
 description: Use automatically on every chat reply, explanation, Q&A, draft, rewrite, paraphrase, university coursework (Tugas Kuliah S1-S3), or copywriting task in English or Indonesian, including when examples, analogies, or ultra-simple ("bahasa bayi"/ELI5) explanations are requested, without waiting for explicit invocation.
 metadata:
-  version: 2.4.0
-  mcpmarket-version: 2.4.0
+  version: 2.5.0
+  mcpmarket-version: 2.5.0
   author: evankristanto
   repository: https://github.com/EVANKRISTANTO/evan-antiaiwriting
 ---
@@ -40,7 +40,7 @@ Applies automatically on **every message and writing task**, from everyday chat 
 ## Non-Negotiable Rules
 
 1. **Zero Fabricated Facts, Numbers, or Citations:** Never invent statistics, client counts, dates, quotes, personal anecdotes, or `(Author, Year)` references. Use only facts and citations supplied by the user/source; if evidence is missing, narrow the claim or mark `[lengkapi data/rujukan]`.
-2. **Never Do 1-to-1 Synonym Paraphrasing (Nor Blindly Scramble Logic):** Replacing words sentence-for-sentence triggers `99% AI Paraphrase`, while blindly moving ratings or brand intros out of order hurts readability. Keep logical macro order (`Context/Intro -> Core Details -> Caveat -> Conclusion/Rating`), and reshape within/across adjacent clauses via merging, splitting, and natural phrasing.
+2. **Never Use "AI Paraphraser Compression" (Avoid `100% AI Paraphrased`):** Both 1-to-1 synonym swaps AND overly clever paraphraser rewrites (dropping grammatical subjects like `"Grabbed a pack..."`, `"Still a solid..."`, or thesaurus verbs like `"leans deeper"`, `"sells for"`) trigger GPTZero's Paraphrase detector. Keep normal full sentences with `"I"` / explicit subjects, use plain literal verbs (`costs`, `tastes`, `bought`), and only fix templated spots surgically.
 3. **Mode-First Register Lock:** Match writing style to context via the Mode Router below. Never flatten academic *skripsi* into casual chat, and never turn casual reviews into stiff textbook prose.
 4. **Zero Em-Dashes:** Use commas, parentheses, colons, or full stops instead of typographic em-dashes.
 5. **Kill Story Glue, Literary Similes & Neat Wrap-Up Bows:** Never chain 3+ casual/narrative sentences with causal storytelling glue (`akhirnya -> ternyata -> untungnya`), poetic comparisons (`"seperti ruang tunggu klinik"`), or tidy moral closers (`"harusnya aman asal..."`). State bare facts directly and stop when the point is made.

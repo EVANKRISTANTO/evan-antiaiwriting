@@ -2,6 +2,12 @@
 
 All notable updates to **evan-antiaiwriting** are documented here.
 
+## v2.5.0 (2026-12-06)
+
+### Improved (Anti-Paraphraser-Smell Calibration)
+- **Prevents `100% AI Paraphrased` False-Humanizer Fingerprints (`references/gptzero-anti-paraphrase.md` & `SKILL.md`):** Explicitly prohibits dropping grammatical subjects into fragments (`"Grabbed a pack..."`, `"Still a solid..."`) and using flashy thesaurus swaps (`"leans deeper"`, `"sells for"`, `"down the road"`) that trigger GPTZero's BETA paraphrase detector.
+- **Surgical Plain-Verb Discipline:** Keeps normal subject-first `"I"` grammar, plain literal verbs (`bought`, `costs`, `tastes`), real named entities (`PT. Indofood CBP Sukses Makmur`), and untouched human-scoring passages.
+
 ## v2.4.0 (2026-12-06)
 
 ### Improved (Calibrated from Live GPTZero `89% Human` Indomie Benchmark)
