@@ -2,6 +2,13 @@
 
 All notable updates to **evan-antiaiwriting** are documented here.
 
+## v2.6.0 (2026-12-06)
+
+### Added (Research-Backed Anti-Paraphrase Architecture)
+- **New Reference `references/research-backed-anti-paraphrase.md`:** Synthesizes empirical findings from GPTZero's Paraphraser Shield (`Model 5.0b` & `4.2m`), `PADBen`, and `PASTED` span detection benchmarks.
+- **Ban Stacked `[Intro Phrase], [Main Clause]` Openers (`SKILL.md`):** Prevents back-to-back prepositional/participial intros (`With a price..., Unlike..., Produced by...`) that mimic rewritten AI templates; enforces direct subject-first phrasing.
+- **Anti-Over-Polishing Discipline:** Stops stripping harmless L2 / natural rough edges into spotless textbook phrasing, preventing `"Possible AI Paraphrasing"` triggers, and documents the human-first + Version History safeguard workflow.
+
 ## v2.5.0 (2026-12-06)
 
 ### Improved (Anti-Paraphraser-Smell Calibration)

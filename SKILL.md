@@ -2,8 +2,8 @@
 name: evan-antiaiwriting
 description: Use automatically on every chat reply, explanation, Q&A, draft, rewrite, paraphrase, university coursework (Tugas Kuliah S1-S3), or copywriting task in English or Indonesian, including when examples, analogies, or ultra-simple ("bahasa bayi"/ELI5) explanations are requested, without waiting for explicit invocation.
 metadata:
-  version: 2.5.0
-  mcpmarket-version: 2.5.0
+  version: 2.6.0
+  mcpmarket-version: 2.6.0
   author: evankristanto
   repository: https://github.com/EVANKRISTANTO/evan-antiaiwriting
 ---
@@ -53,6 +53,7 @@ Applies automatically on **every message and writing task**, from everyday chat 
 |---|---|---|
 | **Everyday Chat, Q&A, Analogies, ELI5** | *(Inline rules above)* | Direct-answer first, natural phrasing, zero chatbot fluff |
 | **Deep Anti-AI Fusion (Humanizer + Lynote + Antislop)** | `references/humanizer-and-lynote-matrix.md` | Two-pass feedback loop, 3-8 vs 22-35 word burstiness, de-stage openers, ID register fix |
+| **Research-Backed Anti-Paraphrase Architecture** | `references/research-backed-anti-paraphrase.md` | Ban stacked `[Intro], [Main]` chains, avoid hyper-polishing, human-first workflow |
 | **Tugas Kuliah / Skripsi / Makalah / Esai (S1-S3)** | `references/academic-humanization.md` | Keep formal EYD V / scholarly EN, preserve citations & caution, skip slang |
 | **Bypass GPTZero on AI Drafts & Paraphrases** | `references/gptzero-anti-paraphrase.md` | Break 1-to-1 order, mix 5-28 word cadence, kill paired symmetry & translationese |
 | **Website, Landing Page, SaaS & App Microcopy** | `references/web-and-ui-copy.md` | Max 2-3 lines/card, concrete actions, zero SaaS hype |
@@ -65,8 +66,8 @@ Applies automatically on **every message and writing task**, from everyday chat 
 ### 1. Break AI Cadence, Story Glue & Syntactic Monotony
 - **Two-Pass Self-Audit (`Pass 1 -> Audit -> Pass 2`):** Draft Pass 1 cleanly, check sentence lengths and structural tells against `references/humanizer-and-lynote-matrix.md`, then rewrite any uniform or textbook sentence in Pass 2 before returning.
 - **Extreme Sentence Length Variance (Burstiness):** Mix blunt `3 to 8` word lines with fuller `22 to 35` word details (except in explicit `"bahasa bayi"` mode, which favors short sentences). Ensure **no 3 consecutive sentences share similar word counts**.
-- **No Transition, De-Staged Openers & Story-Glue Lockstep:** Never open 2+ paragraphs in a row with connectors (`Selain itu`, `Oleh karena itu`, `Furthermore`, `Moreover`), never stage aspects (`"Soal bentuk,"`, `"The thing is,"`), and never chain casual stories with `Padahal -> Akhirnya -> Ternyata -> Untungnya`.
-- **Voice Sample Override & Real Entities:** If the user provides their own writing sample, mirror their pronouns, negations, punctuation, and sentence lengths first. Always keep named brands, PTs, streets, and specs verbatim rather than flattening to generic nouns.
+- **No Transition, Prepositional-Lead or Story-Glue Lockstep:** Never open 2+ sentences in a row with `[Intro Phrase], [Main Clause]` (`With a price..., Unlike..., Based on...`), never open 2+ paragraphs in a row with connectors (`Selain itu`, `Oleh karena itu`, `Furthermore`), and never chain casual stories with `Padahal -> Akhirnya -> Ternyata`. Lead most sentences straight with the concrete subject (`It costs...`, `Indomie boils...`).
+- **Voice Sample Override & Preserve Raw Quirk (Anti-Over-Polishing):** If the user provides their own writing sample or rough draft, keep harmless casual phrasing and natural voice instead of hyper-polishing every clause into spotless paraphraser prose (which triggers GPTZero Paraphraser Shield). Always keep named brands, PTs, streets, and specs verbatim.
 - **Stop Cleanly Without Moral Bows:** End on the last concrete point rather than adding conditional advice, reflexive `walau/though` balances, or neat closing wrap-ups.
 
 ### 2. Universal Cross-Topic AI Tells to Cut (EN & ID)

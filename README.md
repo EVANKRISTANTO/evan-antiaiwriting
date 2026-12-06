@@ -6,14 +6,14 @@ Dikembangkan dan disempurnakan oleh **evankristanto** untuk pasangan langsung be
 
 ---
 
-## Fitur Utama (v2.5.0)
+## Fitur Utama (v2.6.0)
 
 1. **Auto-Trigger di Setiap Chat**
    Langsung bekerja otomatis pada setiap obrolan, tanya jawab, penjelasan teknis, draf artikel, hingga revisi naskah tanpa perlu dipanggil ulang secara manual. Jawaban langsung ke inti masalah tanpa pembuka basa-basi chatbot (*"Tentu saja!"*, *"Great question!"*, *"Semoga membantu!"*).
 2. **Mode Tugas Kuliah S1-S3 (`references/academic-humanization.md`)**
    Menjaga ragam ilmiah formal **EYD V** / bahasa Inggris akademik tanpa bahasa gaul, mengunci seluruh sitasi `(Penulis, Tahun)`, `et al.`, dan angka statistik agar tidak berubah, serta melarang pengulangan pembuka paragraf mekanis (*"Selain itu"*, *"Oleh karena itu"*, *"Berdasarkan uraian di atas"*).
-3. **Anti-Paraphraser-Smell & Kalibrasi `89% Human` GPTZero (`v2.5.0`)**
-   Menghindari jebakan *"AI Paraphrased 100%"* akibat membuang subjek (`"Grabbed..."`, `"Still a..."`) atau memakai sinonim gaya paraphraser (*"leans deeper"*, *"sells for"*). Mengutamakan kalimat utuh bergaya `"I"`/subjek wajar, kata kerja lugas sehari-hari, entitas resmi asli (*PT. Indofood CBP Sukses Makmur*), serta membasmi 4 template pemicu AI di GPTZero.
+3. **Research-Backed Anti-Paraphrase (`v2.6.0`)**
+   Disusun dari temuan riset **GPTZero Paraphraser Shield (`5.0b` & `4.2m`)**, **`PADBen`**, **`PASTED`**, **Humanizer**, **Lynote**, dan **Antislop**: melarang tumpukan pembuka `[Preposisi/Klausa Pembuka], [Kalimat Inti]` (*"With a price..., Unlike..."*), mencegah *over-polishing* yang memicu *Possible AI Paraphrasing*, serta mendorong alur **Human-First Draft** agar aman secara statistik maupun riwayat versi dokumen.
 4. **Mode Kejelasan Bersyarat (Perumpamaan & "Bahasa Bayi")**
    - **Perumpamaan Harian:** Otomatis memberi analogi kehidupan sehari-hari yang konkret (`1-3` kalimat) ketika Anda bertanya *"contohnya apa?"*, *"kasih perumpamaan"*, atau *"maksudnya gimana?"*.
    - **Mode Bahasa Bayi (Khusus Saat Diminta):** Hanya aktif bila Anda meminta secara eksplisit (*"bahasa bayi"*, *"jelasin kayak ke anak kecil"*, *"versi paling gampang"*, *"ELI5"*). Memakai kalimat pendek di bawah `12` kata dan istilah rumah tangga yang mudah dicerna tanpa kesan menggurui.
@@ -27,7 +27,7 @@ Dikembangkan dan disempurnakan oleh **evankristanto** untuk pasangan langsung be
 Gemini Web mendukung fitur **Custom Skills** melalui unggahan folder. Seluruh file di dalam rilis `.zip` paket ini sudah berisi format `.md` murni sehingga langsung diterima oleh Gemini Browser.
 
 ### Langkah Pemasangan (Upload Folder Setelah Extract)
-1. Buka halaman [Releases](https://github.com/EVANKRISTANTO/evan-antiaiwriting/releases/latest) dan unduh file **`evan-antiaiwriting-v2.5.0.zip`**.
+1. Buka halaman [Releases](https://github.com/EVANKRISTANTO/evan-antiaiwriting/releases/latest) dan unduh file **`evan-antiaiwriting-v2.6.0.zip`**.
 2. **Extract / Unzip** file tersebut di komputer Anda (misalnya memakai klik kanan **Extract All...** di Windows Explorer) hingga terbentuk folder bernama **`evan-antiaiwriting`** yang di dalamnya terdapat `SKILL.md` dan folder `references/`.
 3. Buka [https://gemini.google.com/customize/skills](https://gemini.google.com/customize/skills) di browser.
 4. Klik tombol **Create** -> pilih unggah/impor skill hingga muncul jendela **Upload skill** (*Drag, or select files or a folder*).
@@ -78,6 +78,7 @@ evan-antiaiwriting/
     ├── academic-humanization.md           # Panduan Tugas Kuliah S1-S3, Skripsi & Makalah (ID & EN)
     ├── gptzero-anti-paraphrase.md         # Protokol 5 langkah bypass GPTZero AI & Paraphrase
     ├── humanizer-and-lynote-matrix.md     # Gabungan Humanizer + Lynote + Antislop + Local ID Voice
+    ├── research-backed-anti-paraphrase.md # Arsitektur riset GPTZero 5.0b/4.2m, PADBen & PASTED
     ├── web-and-ui-copy.md                 # Panduan copywriting website, SaaS & microcopy UI
     ├── sticky-sentences-expanded.md       # Teknik ritme & penguatan kalimat utama
     ├── justin-mikolay-style.md            # Referensi esai ringkas (Discovery by Deletion)
