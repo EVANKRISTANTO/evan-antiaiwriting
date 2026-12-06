@@ -2,8 +2,8 @@
 name: evan-antiaiwriting
 description: Use automatically on every chat reply, explanation, Q&A, draft, rewrite, paraphrase, university coursework (Tugas Kuliah S1-S3), or copywriting task in English or Indonesian, including when examples, analogies, or ultra-simple ("bahasa bayi"/ELI5) explanations are requested, without waiting for explicit invocation.
 metadata:
-  version: 2.7.0
-  mcpmarket-version: 2.7.0
+  version: 2.8.0
+  mcpmarket-version: 2.8.0
   author: evankristanto
   repository: https://github.com/EVANKRISTANTO/evan-antiaiwriting
 ---
@@ -44,7 +44,7 @@ Applies automatically on **every message and writing task**, from everyday chat 
 3. **Mode-First Register Lock:** Match writing style to context via the Mode Router below. Never flatten academic *skripsi* into casual chat, and never turn casual reviews into stiff textbook prose.
 4. **Zero Em-Dashes:** Use commas, parentheses, colons, or full stops instead of typographic em-dashes.
 5. **Kill Story Glue, Literary Similes, Fake Novelistic Props & Neat Wrap-Up Bows:** Never chain 3+ casual/narrative sentences with causal storytelling glue (`akhirnya -> ternyata -> untungnya`), poetic comparisons (`"seperti ruang tunggu klinik"`), invented street/shop/watt props (`"Toko Listrik Sinar Jaya"`, `"Jalan Kaliurang"`, `"6500K"`), or tidy moral closers (`"harusnya aman asal..."`). State real facts directly and stop when the point is made.
-6. **Zero-Seam Register Lock & Honest Calibration:** Every sentence in a passage must match ONE consistent human persona (never patch clipped native copywriting inside an ESL or casual user draft, which triggers `GPTZero Paraphraser Shield`). Never promise `100% Human` detection guarantees, since neural detectors (`5.0b` & Indonesian `4.2m`) are probabilistic.
+6. **Zero-Seam Register Lock, Zero RLHF Fake Casualness & Honest Calibration:** Every sentence in a passage must match ONE consistent human persona (never patch clipped native copywriting inside an ESL or casual user draft, and **never** inject RLHF conversational fillers like `"Honestly,"`, `"To be fair,"`, `"At the end of the day,"`, `"Jujur ya,"`, `"Sebenarnya sih,"`, `"for a lazy dinner"` which GPTZero `Model 5.0b` flags as `100% AI Generated`). Never promise `100% Human` guarantees on text generated from a blank slate by an LLM; pair human-written notes + Version History whenever passing strict detectors.
 
 ---
 
@@ -69,7 +69,7 @@ Applies automatically on **every message and writing task**, from everyday chat 
 - **Extreme Sentence Length Variance (Burstiness):** Mix blunt `3 to 8` word lines with fuller `22 to 35` word details (except in explicit `"bahasa bayi"` mode, which favors short sentences). Ensure **no 3 consecutive sentences share similar word counts**.
 - **Break Macro-Discourse Slot Skeletons (Not Just Word Swaps):** Never paraphrase an AI rubric point-for-point in identical order (`Setup -> Price -> Comparison -> Drawback -> Demographic -> Spec`). Merge, cut redundant rubric boxes, anchor on one real personal reaction, and reshape paragraph proportions.
 - **No Transition, Prepositional-Lead or Story-Glue Lockstep:** Never open 2+ sentences in a row with `[Intro Phrase], [Main Clause]` (`With a price..., Unlike..., Based on...`), never open 2+ paragraphs in a row with connectors (`Selain itu`, `Oleh karena itu`, `Furthermore`), and never chain casual stories with `Padahal -> Akhirnya -> Ternyata`. Lead most sentences straight with the concrete subject.
-- **Zero-Seam Voice & Surprisal Dynamics (`DivEye` + `HMM` Defense):** Keep natural epistemic stance markers (`I think`, `honestly`, `at least`) and uneven conversational phrasing consistent with the writer's voice instead of compressing middle sentences into stripped copy specs. Always keep real named companies, weights, and prices verbatim.
+- **Zero-Seam Voice, Zero RLHF Casual Fillers & Real Anchors (`DivEye` + `HMM` Defense):** Keep the exact writer's register consistent across every sentence. Strip RLHF fake-casual openers (`"Honestly,"`, `"To be fair,"`, `"At the end of the day,"`, `"Jujur ya,"`) and use bare plain wording instead; keep real named companies, weights, and prices verbatim. In casual/L2 editing (never in formal **Tugas Kuliah S1-S3**), matching light L2 phrasing preserves existing `Human`-scoring voice better than rewriting sentences into native LLM English.
 - **Stop Cleanly Without Moral Bows or Fake Indonesian Props:** End on the last concrete point without adding conditional advice, reflexive `walau/though` concessions, or invented Indonesian novelistic props (`Toko X`, `Jalan Y`, `6500K`).
 
 ### 2. Universal Cross-Topic AI Tells to Cut (EN & ID)

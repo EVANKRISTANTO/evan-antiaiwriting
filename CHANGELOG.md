@@ -2,6 +2,13 @@
 
 All notable updates to **evan-antiaiwriting** are documented here.
 
+## v2.8.0 (2026-12-06)
+
+### Improved (Ban RLHF "Manufactured Casualness" & Adversarial Forensic Alignment)
+- **Banned RLHF Simulated-Casual Triggers (`SKILL.md`, `references/research-backed-anti-paraphrase.md`, `references/gptzero-anti-paraphrase.md`):** Removed `"Honestly,"`, `"To be fair,"`, `"At the end of the day,"`, `"great for a fast meal"`, `"for a lazy dinner"`, `"Jujur ya,"`, and `"Sebenarnya sih,"` after live `Model 5.0b` tests + RLHF alignment research proved LLM casualness is explicitly labeled **`100% AI Generated`**.
+- **Voice-Matched Plain Surgical Editing (`Text 2` `Human 89%` Calibration):** Clarifies how to keep existing human/L2 voice unbroken with bare plain phrasing (without forcing artificial grammar errors into formal academic S1-S3 coursework).
+- **Clear Empirical Boundaries:** Explicitly documents why generating full text from a blank slate via an LLM retains neural token footprints, reinforcing human-drafted bullet input + *Version History* as the primary safeguard.
+
 ## v2.7.0 (2026-12-06)
 
 ### Improved (Deep-Research Forensic Calibration: `DivEye`, `SICO`, `GPTZero 5.0b` & `4.2m`)

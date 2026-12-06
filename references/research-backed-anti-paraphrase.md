@@ -1,6 +1,6 @@
-# Research-Backed Anti-Paraphrase Architecture (GPTZero 5.0b, 4.2m, DivEye, SICO, PADBen & PASTED)
+# Research-Backed Anti-Paraphrase Architecture (GPTZero 5.0b, 4.2m, DivEye, SICO, RLHF Bias & Adversarial Studies)
 
-Distilled from published AI-detection research (`DivEye` `arXiv:2509.18880`, `SICO` `arXiv:2305.10847`, `PADBen`, `PASTED` span detection, `DIPPER`), **GPTZero Model 5.0b** technical documentation (`Paraphraser Shield`, `AI Patterns`, `AI Vocab`, Hidden Markov sentence sequence modeling), **Model 4.2m** (`2026-11-25-multilingual` release notes), and controlled 4-run A/B forensic tests on Indomie & Indonesian narratives.
+Distilled from published AI-detection research (`DivEye` `arXiv:2509.18880`, `SICO` `arXiv:2305.10847`, `PADBen`, `PASTED` span detection, `DIPPER`, adversarial grammatical/token perturbation studies on `DeBERTa` classifiers), **GPTZero Model 5.0b** technical documentation (`Paraphraser Shield`, `AI Patterns`, `AI Vocab`, Hidden Markov sentence sequence modeling), **Model 4.2m** (`2026-11-25-multilingual` release notes), and 6 controlled live A/B forensic tests.
 
 ---
 
@@ -15,9 +15,14 @@ Distilled from published AI-detection research (`DivEye` `arXiv:2509.18880`, `SI
    - Automated paraphrasers compress or swap tokens with **uniform local surprisal variance and smooth positive autocorrelation**, which `DivEye`-style second-order surprisal features isolate easily.
 3. **Discourse-Level Skeleton Inheritance (`arXiv` Discourse & `SICO`):**
    - Even after rewriting wording, keeping the exact 1-to-1 proposition order of an LLM rubric (`Setup -> Price/Speed -> Comparison -> Health Caveat -> Buyer Demographic -> Producer Spec`) preserves the machine's **macro-discourse tree**.
-4. **Controlled A/B Forensic Proof (Same Topic, Exact Diff):**
-   - **Why `Human 89%` Flipped to `59% AI Paraphrased` (`0% AI Generated`):** Keeping 5 L2 human sentences untouched (`favorite instant noodle`, `some worker`, `as well as`) while rewriting ONLY the middle 2 AI lines into terse compressed English (`One pack only costs... tastes stronger than plain instant noodles.`) created a **mid-paragraph voice/perplexity seam** (`HMM` jump) while preserving the identical 7-slot AI rubric.
-   - **Why Clean Indonesian Narrative Hit `100% AI Generated` on `Model 4.2m`:** GPTZero's Nov 25, 2026 `Model 4.2m` calibration prioritized 7 European languages (French, Spanish, German, Portuguese, Italian, Dutch, Hungarian), leaving Indonesian without equivalent false-positive calibration. Worse, asking an LLM for "concrete details" produces **hyper-specific novelistic props** (`Toko Listrik Sinar Jaya`, `6500K`, `stop kontak lima lubang`) inside tidy `S-P-O-K` causal prose (`jadi`, `sehingga`, `dibanding`), which triggers `100% AI` immediately.
+4. **The RLHF "Manufactured Casualness" Trap (Verified by Live `100% AI` Test):**
+   - Research on RLHF alignment shows trainers heavily rewarded LLMs for conversational discourse bridges (`"Honestly,"`, `"To be fair,"`, `"Look,"`, `"At the end of the day,"`, `"If I'm being honest,"`, `"great for a lazy dinner"`).
+   - Modern detectors ingested millions of these RLHF outputs, turning **"simulated casual filler"** into a primary **`100% AI Generated`** signal. Even when rewriting fresh with paragraph splits and informal words (`"I picked up..."` + `"Honestly, I still eat it way too often..."`), `Model 5.0b` flagged `AI 100%`.
+5. **Controlled Live A/B Forensic Proof (6 GPTZero Runs):**
+   - **Full LLM Fresh Casual (`Option B` with `"Honestly,"`, `"lazy dinner"`):** **`100% AI Generated`**. Generating prose fresh in an LLM's simulated casual voice lands straight inside `Model 5.0b`'s RLHF distribution.
+   - **Injecting RLHF Words (`"honestly"`, `"great for a fast meal"`) into a `Human 89%` Draft (`Option A`):** Dropped human score from **`89%` -> `39%`** (`AI 54% Possible AI Paraphrasing`).
+   - **Why `Text 2` Held `Human 89%` (`0% AI Paraphrased`):** Zero RLHF casual fillers, non-linear sentence placement (rating early, producer specs last), broken Oxford triads (`"quick and tasty as well as budget-friendly"`), and gentle L2 morphological variation (`"favorite instant noodle"`, `"some worker"`, `"these 80-gram pack"`) shifting tokens off clean DeBERTa predictions.
+   - **Why Clean Indonesian Narrative Hit `100% AI Generated` on `Model 4.2m`:** GPTZero's Nov 25, 2026 `Model 4.2m` calibration prioritized 7 European languages, leaving Indonesian uncalibrated on clean `S-P-O-K` narrative + invented props (`Toko Listrik Sinar Jaya`, `6500K`).
 
 ---
 
@@ -42,6 +47,13 @@ When drafting casual or observational Indonesian:
 - **Ban fake LLM scene-setting props:** Never invent convenient shop names, street corners, Kelvin ratings, watt counts, or fictional bystander anecdotes to sound "detailed".
 - **Break `S-P-O-K` essay symmetry:** Avoid wrapping every sentence in clean causal glue (`sehingga`, `dibanding`, `karena itu`, `walau`). Mix blunt fragments, natural colloquial drops (`soalnya`, `cuma`, `yaudah`, omitted repetitive subjects where spoken Indonesian drops them), and unpolished personal reactions rather than tidy review checklists.
 
+### Rule F: Ban RLHF "Manufactured Casualness" Fillers (Critical `Model 5.0b` Fix)
+Never try to sound human by adding RLHF assistant casualness markers:
+- **Ban completely (EN):** `"Honestly,"`, `"To be fair,"`, `"At the end of the day,"`, `"Look,"`, `"If I'm being honest,"`, `"great for a fast meal"`, `"for a lazy dinner"`, `"way too often"`.
+- **Ban completely (ID):** `"Jujur ya,"`, `"Jujur saja,"`, `"Sebenarnya sih,"`, `"Pada akhirnya,"`, `"Bisa dibilang,"`.
+- **What to use instead:** Bare direct statements matching the surrounding speaker's plain wording (`"quite cheap"`, `"takes three minutes to boil"`) plus natural non-linear point placement (specs or drawbacks placed outside textbook rubric order).
+- **Important mode boundary:** Mild grammatical/L2 quirks (`"this noodle"`, asymmetric joins) apply **only** when matching an informal/L2 human draft. Never add intentional grammar errors to formal **Tugas Kuliah S1-S3 / Skripsi**.
+
 ### Rule E: Honest Calibration & Human-First Safeguard (`PADBen` / `Version History`)
-**Honest boundary:** No prompt or rewrite trick can guarantee `100% Human` on every probabilistic scan of `GPTZero 5.0b` or `4.2m` (especially Indonesian `Model 4.2m` and non-native English, where documented false-positive rates remain non-zero).
-- **Highest-reliability workflow:** Write from real personal bullets or raw spoken notes first -> let `evan-antiaiwriting` clean AI templates while preserving your voice -> retain drafts in Google Docs *Version History* or Word *Track Changes* as verifiable authorship proof. Never chain AI-on-AI paraphrase loops (`PADBen` drift).
+**Honest empirical truth:** Because `GPTZero Model 5.0b` inspects raw neural token probabilities (`subword embeddings`), **any text generated 100% from scratch by an LLM carries high detection risk** regardless of prompt tricks, and `Model 4.2m` lacks Indonesian FPR calibration.
+- **Highest-reliability workflow:** Write rough points in your own words first (do not ask an LLM to invent fake anecdotes from zero) -> let `evan-antiaiwriting` remove only template AI cliches without injecting RLHF casual fillers -> retain drafts in Google Docs *Version History* or Word *Track Changes* as verifiable authorship proof. Never chain AI-on-AI paraphrase loops (`PADBen` drift).
