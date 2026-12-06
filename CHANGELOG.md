@@ -2,6 +2,15 @@
 
 All notable updates to **evan-antiaiwriting** are documented here.
 
+## v2.3.0 (2026-12-06)
+
+### Added & Upgraded (4-Skill Fusion)
+- **Merged Best Techniques from `humanizer`, `lynote-humanize-text`, `antislop-copywriting`, and `genz-marketing` (`references/humanizer-and-lynote-matrix.md`):**
+  - **2-Pass Detection-Guided Self-Audit Loop:** Enforces a structured Pass 1 -> Tell & Burstiness Audit -> Pass 2 rewrite pass.
+  - **Extreme Burstiness Rule:** Requires sharp alternation between `3-8` word lines and `22-35` word analytical statements with zero 3-sentence uniform-length streaks.
+  - **Structural Anti-Slop Deep Scrub:** Targets subtle GPTZero triggers missed by lexical filters alone, including staged aspect openers (`"Soal bentuk,"`), reflexive concessions (`"walau kekurangannya..."`), wrong-reader over-explaining, inanimate-subject verbs, actorless passives, and synthetic synonym cycling.
+  - **Indonesian Register Calibration + User Voice Override:** Separates formal EYD V academic rules from genuine casual Indonesian phrasing and prioritizes user-supplied voice samples.
+
 ## v2.2.0 (2026-12-06)
 
 ### Improved (Based on Empirical GPTZero Model 4.2m & 5.0b Findings)
