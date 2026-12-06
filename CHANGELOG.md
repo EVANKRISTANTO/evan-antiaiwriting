@@ -2,6 +2,12 @@
 
 All notable updates to **evan-antiaiwriting** are documented here.
 
+## v2.8.2 (2026-12-06)
+
+### Improved (Post-`89% Human` Verification: De-Sloganing Final `11% AI` Openers & Ratings)
+- **Live Verification Note (`references/gptzero-anti-paraphrase.md`):** Documents the `v2.8.1` live test confirming `TTR Guard` + `Burstiness Lock` turned S3 & S4 pure white (`0% AI` highlight) and restored **`Human 89%` | `0% AI Paraphrased`**, leaving only S1 (`"I recently bought... remains one of my favorite..."`) and S2 (`"Four out of five stars, love it!"`) as the last `11% AI` signals.
+- **Explicit Rating & Opener De-Slogan Rules (`SKILL.md`, `references/gptzero-anti-paraphrase.md`):** Replaces canned star exclamations (`"Four out of five stars, love it!"` -> `"I rate it four out of five."`) and `"I recently bought... remains one of my favorite"` templates without adding RLHF fillers or neighbor noun repeats.
+
 ## v2.8.1 (2026-12-06)
 
 ### Improved (`TTR Guard` & `Burstiness Lock` from `71%` vs `89%` A/B Test)
